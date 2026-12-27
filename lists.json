@@ -1,0 +1,221 @@
+{
+  "lists": [
+    {
+      "name": "spamhaus-zen",
+      "zone": "zen.spamhaus.org",
+      "type": "ip",
+      "ipv6": true,
+      "default": true,
+      "codes": {
+        "127.0.0.2": "SBL: Spamhaus SBL data (direct spam source or spam operation)",
+        "127.0.0.3": "SBL CSS: snowshoe / low-reputation sending detected by Spamhaus CSS",
+        "127.0.0.4": "XBL: exploited host (botnet, open proxy, malware)",
+        "127.0.0.9": "SBL DROP: hijacked or criminal netblock",
+        "127.0.0.10": "PBL: end-user range (ISP maintained), should not send mail directly",
+        "127.0.0.11": "PBL: end-user range (Spamhaus maintained), should not send mail directly"
+      },
+      "delist_url": "https://check.spamhaus.org/",
+      "website": "https://www.spamhaus.org/",
+      "policy": "Free public mirrors are for low-volume, non-commercial use only; commercial or high-volume users need a Data Query Service (DQS) subscription. Queries arriving through large public or shared resolvers are answered with 127.255.255.254."
+    },
+    {
+      "name": "spamhaus-dbl",
+      "zone": "dbl.spamhaus.org",
+      "type": "domain",
+      "default": true,
+      "test_target": "dbltest.com",
+      "codes": {
+        "127.0.1.2": "spam domain",
+        "127.0.1.4": "phishing domain",
+        "127.0.1.5": "malware domain",
+        "127.0.1.6": "botnet C&C domain",
+        "127.0.1.102": "abused legitimate domain: spam",
+        "127.0.1.103": "abused legitimate domain: spammed redirector",
+        "127.0.1.104": "abused legitimate domain: phishing",
+        "127.0.1.105": "abused legitimate domain: malware",
+        "127.0.1.106": "abused legitimate domain: botnet C&C"
+      },
+      "refused": {
+        "127.0.1.255": "query refused: IP addresses must not be queried against the DBL"
+      },
+      "delist_url": "https://check.spamhaus.org/",
+      "website": "https://www.spamhaus.org/",
+      "policy": "Same terms as the other Spamhaus zones: low-volume, non-commercial use of the public mirrors only; public resolvers are refused."
+    },
+    {
+      "name": "barracuda",
+      "zone": "b.barracudacentral.org",
+      "type": "ip",
+      "default": true,
+      "codes": {
+        "127.0.0.2": "listed in the Barracuda Reputation Block List"
+      },
+      "delist_url": "https://www.barracudacentral.org/rbl/removal-request",
+      "website": "https://www.barracudacentral.org/",
+      "policy": "Free of charge, but Barracuda asks operators to register the DNS servers that query the list; unregistered resolvers may receive no answers."
+    },
+    {
+      "name": "spamcop",
+      "zone": "bl.spamcop.net",
+      "type": "ip",
+      "default": true,
+      "codes": {
+        "127.0.0.2": "reported as a spam source by SpamCop users"
+      },
+      "delist_url": "https://www.spamcop.net/bl.shtml",
+      "website": "https://www.spamcop.net/",
+      "policy": "Free to query. Listings are driven by user reports and expire automatically; SpamCop itself describes the list as aggressive."
+    },
+    {
+      "name": "uceprotect-1",
+      "zone": "dnsbl-1.uceprotect.net",
+      "type": "ip",
+      "default": true,
+      "codes": {
+        "127.0.0.2": "UCEPROTECT level 1: this IP address sent spam to traps"
+      },
+      "delist_url": "https://www.uceprotect.net/en/rblcheck.php",
+      "website": "https://www.uceprotect.net/",
+      "policy": "Free for low-volume use. Listings expire automatically; the operator also sells expedited delisting."
+    },
+    {
+      "name": "uceprotect-2",
+      "zone": "dnsbl-2.uceprotect.net",
+      "type": "ip",
+      "codes": {
+        "127.0.0.2": "UCEPROTECT level 2: the surrounding allocation has too many level 1 listings"
+      },
+      "delist_url": "https://www.uceprotect.net/en/rblcheck.php",
+      "website": "https://www.uceprotect.net/",
+      "policy": "Lists whole allocations; a listing does not mean this particular address sent spam."
+    },
+    {
+      "name": "uceprotect-3",
+      "zone": "dnsbl-3.uceprotect.net",
+      "type": "ip",
+      "codes": {
+        "127.0.0.2": "UCEPROTECT level 3: the whole ASN has too many level 1 listings"
+      },
+      "delist_url": "https://www.uceprotect.net/en/rblcheck.php",
+      "website": "https://www.uceprotect.net/",
+      "policy": "Lists entire autonomous systems; a listing does not mean this particular address sent spam."
+    },
+    {
+      "name": "psbl",
+      "zone": "psbl.surriel.com",
+      "type": "ip",
+      "default": true,
+      "codes": {
+        "127.0.0.2": "listed in the Passive Spam Block List (spam trap hits)"
+      },
+      "delist_url": "https://psbl.org/",
+      "website": "https://psbl.org/",
+      "policy": "Free. Listings expire automatically and can be removed self-service on the website."
+    },
+    {
+      "name": "mailspike",
+      "zone": "bl.mailspike.net",
+      "type": "ip",
+      "default": true,
+      "codes": {
+        "127.0.0.2": "listed in the Mailspike blacklist"
+      },
+      "delist_url": "https://mailspike.io/",
+      "website": "https://mailspike.io/",
+      "policy": "Free for low-volume, non-commercial use; high-volume users need a subscription."
+    },
+    {
+      "name": "dronebl",
+      "zone": "dnsbl.dronebl.org",
+      "type": "ip",
+      "ipv6": true,
+      "default": true,
+      "codes": {
+        "127.0.0.3": "IRC drone",
+        "127.0.0.5": "bottler",
+        "127.0.0.6": "unknown spambot or drone",
+        "127.0.0.7": "DDoS drone",
+        "127.0.0.8": "SOCKS proxy",
+        "127.0.0.9": "HTTP proxy",
+        "127.0.0.10": "proxy chain",
+        "127.0.0.11": "web page proxy",
+        "127.0.0.12": "open DNS resolver",
+        "127.0.0.13": "brute force attacker",
+        "127.0.0.14": "open WinGate proxy",
+        "127.0.0.15": "compromised router or gateway",
+        "127.0.0.16": "autorooting worm",
+        "127.0.0.17": "automatically determined botnet IP",
+        "127.0.0.18": "DNS/MX type hostname detected on IRC",
+        "127.0.0.19": "abused VPN service",
+        "127.0.0.255": "uncategorised threat"
+      },
+      "delist_url": "https://dronebl.org/lookup",
+      "website": "https://dronebl.org/",
+      "policy": "Free. Aimed at abuse (drones, proxies, attackers) rather than spam; useful for hosting abuse monitoring."
+    },
+    {
+      "name": "nixspam",
+      "zone": "ix.dnsbl.manitu.net",
+      "type": "ip",
+      "codes": {
+        "127.0.0.2": "listed in NiX Spam (spam trap hits)"
+      },
+      "delist_url": "https://www.dnsbl.manitu.net/",
+      "website": "https://www.dnsbl.manitu.net/",
+      "policy": "Free for low-volume use; check the operator's terms before production use."
+    },
+    {
+      "name": "hostkarma",
+      "zone": "hostkarma.junkemailfilter.com",
+      "type": "ip",
+      "codes": {
+        "127.0.0.2": "black: known spam source",
+        "127.0.0.3": "yellow: mixed good and bad mail",
+        "127.0.0.4": "brown: mostly bad mail"
+      },
+      "info": {
+        "127.0.0.1": "white: known good sender",
+        "127.0.0.5": "NOBL: not to be blacklisted"
+      },
+      "website": "https://wiki.junkemailfilter.com/index.php/Spam_DNS_Lists",
+      "policy": "Free. A combined allow/deny list: 127.0.0.1 and 127.0.0.5 are positive answers, not listings."
+    },
+    {
+      "name": "surbl",
+      "zone": "multi.surbl.org",
+      "type": "domain",
+      "default": true,
+      "test_target": "test.surbl.org",
+      "bits": {
+        "8": "PH: phishing",
+        "16": "MW: malware",
+        "64": "ABUSE: spam and abuse",
+        "128": "CR: cracked site"
+      },
+      "refused": {
+        "127.0.0.1": "query refused: access to SURBL is blocked for this resolver"
+      },
+      "delist_url": "https://www.surbl.org/surbl-analysis",
+      "website": "https://www.surbl.org/",
+      "policy": "Free for small, non-commercial use over public DNS; commercial or high-volume use requires a data feed subscription."
+    },
+    {
+      "name": "uribl",
+      "zone": "multi.uribl.com",
+      "type": "domain",
+      "default": true,
+      "test_target": "test.uribl.com",
+      "bits": {
+        "2": "black: domain seen in spam, high confidence",
+        "4": "grey: domain seen in bulk mail",
+        "8": "red: domain seen in spam, recently registered or monitored"
+      },
+      "refused": {
+        "127.0.0.1": "query refused: this resolver is blocked by URIBL (often a public or high-volume resolver)"
+      },
+      "delist_url": "https://admin.uribl.com/",
+      "website": "https://uribl.com/",
+      "policy": "Free for low-volume use; high-volume and commercial users must subscribe to a data feed. Blocked resolvers receive 127.0.0.1."
+    }
+  ]
+}
