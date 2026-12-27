@@ -77,7 +77,7 @@ func TestCheckAgainstFakeZone(t *testing.T) {
 	}
 
 	listed := got["192.0.2.2/fake"]
-	if listed.Query != "2.0.0.192.bl.test." {
+	if listed.Query != "2.2.0.192.bl.test." {
 		t.Errorf("query name = %q", listed.Query)
 	}
 	if !reflect.DeepEqual(listed.TXT, []string{"Listed for spam, see https://bl.test/192.0.2.2"}) {

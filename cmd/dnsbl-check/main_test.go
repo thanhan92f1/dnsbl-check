@@ -33,12 +33,12 @@ func startDNS(t *testing.T) string {
 			m.SetReply(r)
 			q := r.Question[0]
 			switch {
-			case strings.EqualFold(q.Name, "2.0.0.192.bl.test.") && q.Qtype == dns.TypeA:
+			case strings.EqualFold(q.Name, "2.2.0.192.bl.test.") && q.Qtype == dns.TypeA:
 				m.Answer = append(m.Answer, &dns.A{
 					Hdr: dns.RR_Header{Name: q.Name, Rrtype: dns.TypeA, Class: dns.ClassINET, Ttl: 60},
 					A:   net.IPv4(127, 0, 0, 2).To4(),
 				})
-			case strings.EqualFold(q.Name, "2.0.0.192.bl.test."):
+			case strings.EqualFold(q.Name, "2.2.0.192.bl.test."):
 			default:
 				m.Rcode = dns.RcodeNameError
 			}
@@ -64,7 +64,7 @@ func writeFile(t *testing.T, name, content string) string {
 	return p
 }
 
-const catalogue = `{"lists": [{"name": "fake", "zone": "bl.test", "type": "ip",
+const catalogue = `{"lists": [{"name": "fake", "zone": "bl.test", "type": "ip", "default": true,
   "codes": {"127.0.0.2": "spam source"}, "delist_url": "https://bl.test/remove"}]}`
 
 func runCLI(t *testing.T, stdin string, args ...string) (int, string, string) {

@@ -144,11 +144,11 @@ func testLists(t *testing.T) []List {
 func newTestZone() *fakeZone {
 	return &fakeZone{
 		a: map[string][]string{
-			"2.0.0.192.bl.test.": {"127.0.0.2"},
-			"3.0.0.192.bl.test.": {"127.0.0.4", "127.0.0.2"},
-			"4.0.0.192.bl.test.": {"127.255.255.254"},
-			"6.0.0.192.bl.test.": {"198.51.100.1"},
-			"7.0.0.192.bl.test.": {"127.0.0.99"},
+			"2.2.0.192.bl.test.": {"127.0.0.2"},
+			"3.2.0.192.bl.test.": {"127.0.0.4", "127.0.0.2"},
+			"4.2.0.192.bl.test.": {"127.255.255.254"},
+			"6.2.0.192.bl.test.": {"198.51.100.1"},
+			"7.2.0.192.bl.test.": {"127.0.0.99"},
 			"2.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.bl.test.": {"127.0.0.2"},
 			"2.0.0.127.bl.test.":    {"127.0.0.2"},
 			"example.com.dbl.test.": {"127.0.0.6"},
@@ -158,11 +158,11 @@ func newTestZone() *fakeZone {
 			"1.0.0.127.all.test.":   {"127.0.0.2"},
 		},
 		txt: map[string]string{
-			"2.0.0.192.bl.test.": "Listed for spam, see https://bl.test/192.0.2.2",
+			"2.2.0.192.bl.test.": "Listed for spam, see https://bl.test/192.0.2.2",
 		},
 		rcode: map[string]int{
-			"5.0.0.192.bl.test.": dns.RcodeServerFailure,
-			"8.0.0.192.bl.test.": dns.RcodeRefused,
+			"5.2.0.192.bl.test.": dns.RcodeServerFailure,
+			"8.2.0.192.bl.test.": dns.RcodeRefused,
 		},
 		slowSuffix: ".slow.test.",
 	}

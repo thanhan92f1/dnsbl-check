@@ -285,7 +285,7 @@ func execute(ctx context.Context, cfg *config, stdin io.Reader, stdout io.Writer
 }
 
 func readTargets(name string, stdin io.Reader) ([]string, error) {
-	var r io.Reader = stdin
+	r := stdin
 	if name != "-" {
 		f, err := os.Open(name)
 		if err != nil {
